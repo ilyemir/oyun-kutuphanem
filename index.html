@@ -21,11 +21,19 @@
     <main>
         <section id="tanitim" class="bolum-kutu">
             <h2>Hoş Geldiniz</h2>
-            <p>Oyun Kütüphanem; oynadığınız, bitirdiğiniz veya oynamayı planladığınız dijital oyunları tek bir yerden takip etmenizi sağlayan kişisel arşiv platformudur.</p>
+            <p>Oyun Kütüphanem; oynadığınız, bitirdiğiniz veya oynamayı planladığınız dijital oyunları tek bir yerden takip etmenizi sağlayan kişisel backlog yönetim platformudur.</p>
             <div class="hizli-eylemler">
                 <a href="oyun-ekle.html" class="birincil-baglanti">Yeni Oyun Ekle</a>
                 <button type="button" id="ornekYukleAnaSayfa" class="ikincil-buton">Örnek Oyunları Yükle</button>
             </div>
+        </section>
+
+        <section id="favoriVitrini" class="bolum-kutu">
+            <div class="bolum-baslik-satiri">
+                <h2>Başucu Oyunlarım</h2>
+                <a href="kutuphane.html" class="kucuk-baglanti">Vitrini Düzenle &rarr;</a>
+            </div>
+            <div id="favoriIzgarasi" class="favori-izgarasi"></div>
         </section>
 
         <section id="istatistikler" class="bolum-kutu">
@@ -48,22 +56,30 @@
                     <span class="istatistik-etiket">Ortalama Puan</span>
                 </div>
             </div>
+
+            <div class="puan-dagilim-kutusu">
+                <div class="bolum-baslik-satiri">
+                    <h3>Puan Dağılımı</h3>
+                    <span id="puanlananSayisi" class="istatistik-etiket">0 Puanlı Oyun</span>
+                </div>
+                <div id="histogramIzgarasi" class="histogram-izgarasi"></div>
+            </div>
         </section>
 
-<section id="ozellikler" class="bolum-kutu">
+        <section id="ozellikler" class="bolum-kutu">
             <h2>Platform Özellikleri</h2>
             <div class="ozellik-izgarasi">
                 <div class="ozellik-karti">
                     <h3>Geniş Oyun Kataloğu</h3>
-                    <p>250 popüler oyundan oluşan hazır veri listesi ile oyun adını seçtiğiniz anda tür bilgisi otomatik olarak doldurulur.</p>
+                    <p>250 popüler oyundan oluşan yerel veri listesi ile oyun adını seçtiğiniz anda tür bilgisi otomatik olarak doldurulur.</p>
                 </div>
                 <div class="ozellik-karti">
-                    <h3>Durum ve Puan Takibi</h3>
-                    <p>Oyunlarınızı Oynanıyor, Bitti veya İstek Listesi olarak sınıflandırabilir ve puanlarınızı anlık güncelleyebilirsiniz.</p>
+                    <h3>Platform ve Durum Takibi</h3>
+                    <p>Oyunlarınızı PC, konsol veya mobil platformlara ve Oynanıyor, Bitti, İstek Listesi durumlarına göre ayırabilirsiniz.</p>
                 </div>
                 <div class="ozellik-karti">
                     <h3>Anlık Arama ve Sıralama</h3>
-                    <p>Kütüphanenizdeki oyunları isme, türe, oynama durumuna veya verdiğiniz puana göre saniyeler içinde filtreleyebilirsiniz.</p>
+                    <p>Kütüphanenizdeki oyunları isme, türe, platforma, inceleme notuna veya verdiğiniz puana göre saniyeler içinde filtreleyebilirsiniz.</p>
                 </div>
                 <div class="ozellik-karti">
                     <h3>Yerel Kayıt ve Tema Desteği</h3>
@@ -79,6 +95,80 @@
 
     <script src="js/uygulama.js"></script>
     <script>
+        function favoriVitrininiGuncelle(oyunlar) {
+            const izgara = document.getElementById('favoriIzgarasi');
+            const favoriler = oyunlar.filter(oyun => oyun.favori).slice(0, 4);
+            izgara.innerHTML = '';
+
+            for (let i = 0; i < 4; i++) {
+                const oyun = favoriler[i];
+                const kart = document.createElement('div');
+
+                if (oyun) {
+                    const puanMetni = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? `${oyun.puan} / 10` : 'Puansız';
+                    const platformMetni = oyun.platform || 'PC';
+                    kart.className = 'favori-karti';
+                    kart.innerHTML = `
+                        <div class="favori-ust">
+                            <span class="favori-sira">#0${i + 1}</span>
+                            <span class="favori-puan">${puanMetni}</span>
+                        </div>
+                        <h3>${oyun.baslik}</h3>
+                        <p class="favori-tur">${oyun.kategori}</p>
+                        <div class="favori-alt">
+                            <span class="favori-durum">${oyun.durum}</span>
+                            <span class="platform-etiketi">${platformMetni}</span>
+                        </div>
+                    `;
+                } else {
+                    kart.className = 'favori-karti favori-bos-slot';
+                    kart.innerHTML = `
+                        <span class="favori-sira">#0${i + 1}</span>
+                        <p>Boş Vitrin Slotu</p>
+                        <a href="kutuphane.html">Kütüphaneden Seç</a>
+                    `;
+                }
+
+                izgara.appendChild(kart);
+            }
+        }
+
+        function puanDagiliminiGuncelle(puanliOyunlar) {
+            const izgarasi = document.getElementById('histogramIzgarasi');
+            const sayacEtiketi = document.getElementById('puanlananSayisi');
+            izgarasi.innerHTML = '';
+            sayacEtiketi.textContent = `${puanliOyunlar.length} Puanlı Oyun`;
+
+            const dagilim = Array(10).fill(0);
+            puanliOyunlar.forEach(oyun => {
+                const tamPuan = Math.round(Number(oyun.puan));
+                if (tamPuan >= 1 && tamPuan <= 10) {
+                    dagilim[tamPuan - 1]++;
+                }
+            });
+
+            const enYuksekAdet = Math.max(...dagilim, 1);
+
+            dagilim.forEach((adet, indeks) => {
+                const puanDegeri = indeks + 1;
+                const yukseklikYuzdesi = adet > 0 ? Math.max((adet / enYuksekAdet) * 100, 12) : 4;
+
+                const sutun = document.createElement('div');
+                sutun.className = 'histogram-sutun';
+                sutun.title = `${puanDegeri} Puan: ${adet} oyun`;
+
+                sutun.innerHTML = `
+                    <span class="histogram-adet">${adet > 0 ? adet : ''}</span>
+                    <div class="histogram-cubuk-alani">
+                        <div class="histogram-cubuk ${adet > 0 ? 'dolu' : ''}" style="height: ${yukseklikYuzdesi}%"></div>
+                    </div>
+                    <span class="histogram-etiket">${puanDegeri}</span>
+                `;
+
+                izgarasi.appendChild(sutun);
+            });
+        }
+
         function istatistikleriGuncelle() {
             const oyunlar = oyunlariGetir();
             
@@ -98,12 +188,15 @@
             } else {
                 document.getElementById('ortalamaPuan').textContent = '-';
             }
+
+            favoriVitrininiGuncelle(oyunlar);
+            puanDagiliminiGuncelle(puanliOyunlar);
         }
 
         document.getElementById('ornekYukleAnaSayfa').addEventListener('click', function() {
             ornekOyunlariYukle();
             istatistikleriGuncelle();
-            alert('Örnek oyunlar kütüphaneye eklendi.');
+            alert('16 örnek oyun kütüphaneye eklendi.');
         });
 
         document.addEventListener('DOMContentLoaded', istatistikleriGuncelle);

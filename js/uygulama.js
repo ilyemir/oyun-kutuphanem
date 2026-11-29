@@ -16,7 +16,8 @@ function oyunEkle(baslik, kategori, durum, puan, not) {
         kategori: kategori,
         durum: durum,
         puan: puan !== '' && puan !== null ? Number(puan) : null,
-        not: not || ''
+        not: not || '',
+        favori: false
     };
 
     oyunlar.push(yeniOyun);
@@ -52,6 +53,26 @@ function oyunPuanGuncelle(oyunId, yeniPuan) {
     }
 }
 
+function oyunFavoriDegistir(oyunId) {
+    const oyunlar = oyunlariGetir();
+    const oyun = oyunlar.find(o => o.id === oyunId);
+    if (!oyun) return false;
+
+    if (!oyun.favori) {
+        const mevcutFavoriSayisi = oyunlar.filter(o => o.favori).length;
+        if (mevcutFavoriSayisi >= 4) {
+            alert('Vitrin için en fazla 4 favori oyun seçebilirsiniz.');
+            return false;
+        }
+        oyun.favori = true;
+    } else {
+        oyun.favori = false;
+    }
+
+    oyunlariKaydet(oyunlar);
+    return true;
+}
+
 function ornekOyunlariYukle() {
     const mevcutOyunlar = oyunlariGetir();
     const baslangicZamani = Date.now();
@@ -62,7 +83,8 @@ function ornekOyunlariYukle() {
             kategori: 'RPG, Açık Dünya',
             durum: 'Bitti',
             puan: 10,
-            not: 'Ana hikaye ve ek paketler tamamlandı.'
+            not: 'Ana hikaye ve ek paketler tamamlandı.',
+            favori: true
         },
         {
             id: baslangicZamani + 2,
@@ -70,7 +92,8 @@ function ornekOyunlariYukle() {
             kategori: 'RPG, Aksiyon',
             durum: 'Bitti',
             puan: 9,
-            not: 'Phantom Liberty genişleme paketi ile birlikte bitirildi.'
+            not: 'Phantom Liberty genişleme paketi ile birlikte bitirildi.',
+            favori: true
         },
         {
             id: baslangicZamani + 3,
@@ -78,7 +101,8 @@ function ornekOyunlariYukle() {
             kategori: 'FPS, Açık Dünya, Hayatta Kalma',
             durum: 'Oynanıyor',
             puan: 8,
-            not: 'Hazar bölümü devam ediyor.'
+            not: 'Hazar bölümü devam ediyor.',
+            favori: false
         },
         {
             id: baslangicZamani + 4,
@@ -86,7 +110,8 @@ function ornekOyunlariYukle() {
             kategori: 'Indie, Platform',
             durum: 'Bitti',
             puan: 9,
-            not: 'Tüm ana bölümler tamamlandı.'
+            not: 'Tüm ana bölümler tamamlandı.',
+            favori: true
         },
         {
             id: baslangicZamani + 5,
@@ -94,7 +119,8 @@ function ornekOyunlariYukle() {
             kategori: 'CRPG, Strateji',
             durum: 'İstek Listesi',
             puan: null,
-            not: 'Dönem sonu projeleri sonrasında başlanacak.'
+            not: 'Dönem sonu projeleri sonrasında başlanacak.',
+            favori: false
         }
     ];
 

@@ -22,9 +22,18 @@
         <h2>Oyun Arşivi</h2>
 
         <div class="kutuphane-arac-cubugu">
-            <input type="text" id="aramaKutusu" placeholder="Oyun adı, tür veya nota göre arayınız..." oninput="oyunlariFiltrele()">
+            <input type="text" id="aramaKutusu" placeholder="Oyun adı, tür veya inceleme notuna göre arayınız..." oninput="oyunlariFiltrele()">
+            <select id="platformFiltresi" onchange="oyunlariFiltrele()">
+                <option value="hepsi">Tüm Platformlar</option>
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo">Nintendo</option>
+                <option value="Mobil">Mobil</option>
+            </select>
             <select id="durumFiltresi" onchange="oyunlariFiltrele()">
                 <option value="hepsi">Tüm Durumlar</option>
+                <option value="favoriler">Başucu Favorileri</option>
                 <option value="Oynanıyor">Oynanıyor</option>
                 <option value="Bitti">Bitti</option>
                 <option value="İstek Listesi">İstek Listesi</option>
@@ -82,19 +91,26 @@
                 const satir = document.createElement('div');
                 const durumSinifi = durumSinifiGetir(oyun.durum);
                 const mevcutPuan = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? oyun.puan : '';
+                const platformMetni = oyun.platform || 'PC';
                 const notBolumu = oyun.not ? `<p class="oyun-notu">${oyun.not}</p>` : '';
+                const favoriSinifi = oyun.favori ? 'favori-butonu aktif' : 'favori-butonu';
+                const favoriMetni = oyun.favori ? '★ Vitrinde' : '☆ Vitrine Ekle';
                 satir.className = `oyun-satiri ${durumSinifi}`;
 
                 satir.innerHTML = `
                     <div class="oyun-bilgi">
                         <div class="oyun-baslik-grubu">
-                            <h3>${oyun.baslik}</h3>
+                            <div class="oyun-baslik-satiri">
+                                <h3>${oyun.baslik}</h3>
+                                <span class="platform-etiketi">${platformMetni}</span>
+                            </div>
                             <p>${oyun.kategori}</p>
                             ${notBolumu}
                         </div>
                     </div>
                     
                     <div class="oyun-islemler">
+                        <button type="button" class="${favoriSinifi}" onclick="favoriIsaretle(${oyun.id})">${favoriMetni}</button>
                         <div class="puan-duzenleme">
                             <input type="number" class="puan-girdisi" min="1" max="10" value="${mevcutPuan}" placeholder="-" onchange="puanDegistir(${oyun.id}, this.value)">
                             <span>/ 10</span>
@@ -114,18 +130,23 @@
 
         function oyunlariFiltrele() {
             const arananMetin = document.getElementById('aramaKutusu').value.toLowerCase();
+            const secilenPlatform = document.getElementById('platformFiltresi').value;
             const secilenDurum = document.getElementById('durumFiltresi').value;
             const siralamaTuru = document.getElementById('siralamaSecimi').value;
             const tumOyunlar = oyunlariGetir();
 
             const filtrelenmis = tumOyunlar.filter(oyun => {
                 const notMetni = oyun.not ? oyun.not.toLowerCase() : '';
+                const oyunPlatformu = oyun.platform || 'PC';
                 const metinEslesti = oyun.baslik.toLowerCase().includes(arananMetin) ||
                     oyun.kategori.toLowerCase().includes(arananMetin) ||
+                    oyunPlatformu.toLowerCase().includes(arananMetin) ||
                     notMetni.includes(arananMetin);
-                const durumEslesti = secilenDurum === 'hepsi' || oyun.durum === secilenDurum;
+                const platformEslesti = secilenPlatform === 'hepsi' || oyunPlatformu === secilenPlatform;
+                const durumEslesti = secilenDurum === 'hepsi' ||
+                    (secilenDurum === 'favoriler' ? Boolean(oyun.favori) : oyun.durum === secilenDurum);
                 
-                return metinEslesti && durumEslesti;
+                return metinEslesti && platformEslesti && durumEslesti;
             });
 
             if (siralamaTuru === 'puan-azalan') {
@@ -137,6 +158,12 @@
             }
 
             oyunlariEkranaBas(filtrelenmis);
+        }
+
+        function favoriIsaretle(oyunId) {
+            if (oyunFavoriDegistir(oyunId)) {
+                oyunlariFiltrele();
+            }
         }
 
         function oyunSilmeIslemi(oyunId) {

@@ -29,6 +29,15 @@
                 <label for="oyunKategori">Kategori / Tür:</label>
                 <input type="text" id="oyunKategori" placeholder="Örn: RPG, Aksiyon" required>
 
+                <label for="oyunPlatform">Platform:</label>
+                <select id="oyunPlatform">
+                    <option value="PC">PC</option>
+                    <option value="PlayStation">PlayStation</option>
+                    <option value="Xbox">Xbox</option>
+                    <option value="Nintendo">Nintendo</option>
+                    <option value="Mobil">Mobil</option>
+                </select>
+
                 <label for="oyunDurum">Oynama Durumu:</label>
                 <select id="oyunDurum">
                     <option value="Oynanıyor">Oynanıyor</option>
@@ -39,8 +48,8 @@
                 <label for="oyunPuan">Puanınız (1-10):</label>
                 <input type="number" id="oyunPuan" min="1" max="10" placeholder="8">
 
-                <label for="oyunNot">Kısa Not (İsteğe bağlı):</label>
-                <textarea id="oyunNot" rows="3" placeholder="Oyun hakkındaki düşüncelerinizi veya ilerleme notunuzu yazabilirsiniz..."></textarea>
+                <label for="oyunNot">Kısa İnceleme / İlerleme Notu (İsteğe bağlı):</label>
+                <textarea id="oyunNot" rows="3" placeholder="Oyun hakkındaki incelemenizi veya ilerleme notunuzu yazabilirsiniz..."></textarea>
 
                 <button type="submit">Oyunu Kaydet</button>
             </form>
@@ -80,11 +89,12 @@
 
             const baslik = oyunGirdisi.value.trim();
             const kategori = kategoriGirdisi.value.trim();
+            const platform = document.getElementById('oyunPlatform').value;
             const durum = document.getElementById('oyunDurum').value;
             const puan = document.getElementById('oyunPuan').value;
             const not = document.getElementById('oyunNot').value.trim();
 
-            oyunEkle(baslik, kategori, durum, puan, not);
+            oyunEkle(baslik, kategori, platform, durum, puan, not);
 
             alert('Oyun kütüphaneye eklendi.');
             window.location.href = 'kutuphane.html';
