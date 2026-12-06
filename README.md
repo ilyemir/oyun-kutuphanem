@@ -1,4 +1,6 @@
 # Oyun Kütüphanem
+Google Drive linki:https://drive.google.com/drive/u/0/folders/1CsrT6UwYZTd96rxVSa-lxyes0Lpejwh-
+Ramazan Emir Alkan
 
 **Oyun Kütüphanem**, oyuncuların oynadıkları, bitirdikleri veya gelecekte oynamayı planladıkları dijital oyunları tarayıcı tabanlı olarak kayıt altına almalarını, puanlamalarını ve filtrelemelerini sağlayan kişisel bir backlog yönetim uygulamasıdır.
 
