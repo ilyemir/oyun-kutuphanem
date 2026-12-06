@@ -966,3 +966,51 @@ footer {
         gap: 6px;
     }
 }
+nav a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nav-ikon {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+  mix-blend-mode: screen;
+}
+
+body.acik-tema .nav-ikon {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
+nav a:hover .nav-ikon {
+  transform: translateY(-3px);
+}
+.bolum-baslik-ikonlu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bolum-baslik-ikonlu h2 {
+  margin-bottom: 0;
+}
+
+.bolum-ikon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: invert(1) contrast(3);
+  mix-blend-mode: screen;
+}
+
+body.acik-tema .bolum-ikon {
+  filter: contrast(3);
+  mix-blend-mode: multiply;
+}

@@ -1,194 +1,206 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kütüphanem - Oyun Kütüphanem</title>
-    <link rel="stylesheet" href="css/stil.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kütüphanem - Oyun Kütüphanem</title>
+  <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-    <header>
-        <h1>Oyun Kütüphanem</h1>
-        <nav>
-            <a href="index.html">Ana Sayfa</a>
-            <a href="kutuphane.html" class="aktif">Kütüphane</a>
-            <a href="oyun-ekle.html">Oyun Ekle</a>
-            <a href="hakkinda.html">Hakkında</a>
-            <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
-        </nav>
-    </header>
+  <header>
+    <h1>Oyun Kütüphanem</h1>
+    <nav>
+      <a href="index.html">
+        <img src="img/anasayfa.jpg" alt="Ana Sayfa" class="nav-ikon">
+        <span>Ana Sayfa</span>
+      </a>
+      <a href="kutuphane.html" class="aktif">
+        <img src="img/kutuphane.jpg" alt="Kütüphane" class="nav-ikon">
+        <span>Kütüphane</span>
+      </a>
+      <a href="oyun-ekle.html">
+        <img src="img/ekle.jpeg" alt="Oyun Ekle" class="nav-ikon">
+        <span>Oyun Ekle</span>
+      </a>
+       <a href="hakkinda.html">
+        <img src="img/hakkinda.png" alt="Hakkında" class="nav-ikon">
+        <span>Hakkında</span>
+      </a>
+      <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
+    </nav>
+  </header>
 
-    <main>
-        <h2>Oyun Arşivi</h2>
+  <main>
+    <h2>Oyun Arşivi</h2>
 
-        <div class="kutuphane-arac-cubugu">
-            <input type="text" id="aramaKutusu" placeholder="Oyun adı, tür veya inceleme notuna göre arayınız..." oninput="oyunlariFiltrele()">
-            <select id="platformFiltresi" onchange="oyunlariFiltrele()">
-                <option value="hepsi">Tüm Platformlar</option>
-                <option value="PC">PC</option>
-                <option value="PlayStation">PlayStation</option>
-                <option value="Xbox">Xbox</option>
-                <option value="Nintendo">Nintendo</option>
-                <option value="Mobil">Mobil</option>
+    <div class="kutuphane-arac-cubugu">
+      <input type="text" id="aramaKutusu" placeholder="Oyun adı, tür veya inceleme notuna göre arayınız..." oninput="oyunlariFiltrele()">
+      <select id="platformFiltresi" onchange="oyunlariFiltrele()">
+        <option value="hepsi">Tüm Platformlar</option>
+        <option value="PC">PC</option>
+        <option value="PlayStation">PlayStation</option>
+        <option value="Xbox">Xbox</option>
+        <option value="Nintendo">Nintendo</option>
+        <option value="Mobil">Mobil</option>
+      </select>
+      <select id="durumFiltresi" onchange="oyunlariFiltrele()">
+        <option value="hepsi">Tüm Durumlar</option>
+        <option value="favoriler">Başucu Favorileri</option>
+        <option value="Oynanıyor">Oynanıyor</option>
+        <option value="Bitti">Bitti</option>
+        <option value="İstek Listesi">İstek Listesi</option>
+      </select>
+      <select id="siralamaSecimi" onchange="oyunlariFiltrele()">
+        <option value="varsayilan">Eklenme Sırası</option>
+        <option value="puan-azalan">Puan (Yüksekten Düşüğe)</option>
+        <option value="puan-artan">Puan (Düşükten Yükseğe)</option>
+        <option value="isim-artan">İsme Göre (A-Z)</option>
+      </select>
+    </div>
+    
+    <div id="oyunKapsayici" class="oyun-liste-kapsayici"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
+  </footer>
+
+  <script src="js/uygulama.js"></script>
+  <script>
+    function durumSinifiGetir(durum) {
+      if (durum === 'Oynanıyor') return 'durum-oynaniyor';
+      if (durum === 'Bitti') return 'durum-bitti';
+      if (durum === 'İstek Listesi') return 'durum-istek';
+      return '';
+    }
+
+    function oyunlariEkranaBas(liste) {
+      const kapsayici = document.getElementById('oyunKapsayici');
+      const tumOyunlar = oyunlariGetir();
+      const oyunlar = liste || tumOyunlar;
+
+      kapsayici.innerHTML = '';
+
+      if (tumOyunlar.length === 0) {
+        kapsayici.innerHTML = `
+          <div class="bos-kutuphane-kutusu">
+            <p>Kütüphanenizde henüz kayıtlı oyun bulunmamaktadır.</p>
+            <div class="hizli-eylemler">
+              <a href="oyun-ekle.html" class="birincil-baglanti">İlk Oyunu Ekle</a>
+              <button type="button" class="ikincil-buton" onclick="ornekVeriBas()">Örnek Oyunları Yükle</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (oyunlar.length === 0) {
+        kapsayici.innerHTML = '<p class="bos-mesaj">Aradığınız kriterlere uygun oyun bulunamadı.</p>';
+        return;
+      }
+
+      oyunlar.forEach(oyun => {
+        const satir = document.createElement('div');
+        const durumSinifi = durumSinifiGetir(oyun.durum);
+        const mevcutPuan = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? oyun.puan : '';
+        const platformMetni = oyun.platform || 'PC';
+        const notBolumu = oyun.not ? `<p class="oyun-notu">${oyun.not}</p>` : '';
+        const favoriSinifi = oyun.favori ? 'favori-butonu aktif' : 'favori-butonu';
+        const favoriMetni = oyun.favori ? '★ Vitrinde' : '☆ Vitrine Ekle';
+        satir.className = `oyun-satiri ${durumSinifi}`;
+
+        satir.innerHTML = `
+          <div class="oyun-bilgi">
+            <div class="oyun-baslik-grubu">
+              <div class="oyun-baslik-satiri">
+                <h3>${oyun.baslik}</h3>
+                <span class="platform-etiketi">${platformMetni}</span>
+              </div>
+              <p>${oyun.kategori}</p>
+              ${notBolumu}
+            </div>
+          </div>
+          
+          <div class="oyun-islemler">
+            <button type="button" class="${favoriSinifi}" onclick="favoriIsaretle(${oyun.id})">${favoriMetni}</button>
+            <div class="puan-duzenleme">
+              <input type="number" class="puan-girdisi" min="1" max="10" value="${mevcutPuan}" placeholder="-" onchange="puanDegistir(${oyun.id}, this.value)">
+              <span>/ 10</span>
+            </div>
+            <select class="durum-secimi" onchange="durumDegistir(${oyun.id}, this.value)">
+              <option value="Oynanıyor" ${oyun.durum === 'Oynanıyor' ? 'selected' : ''}>Oynanıyor</option>
+              <option value="Bitti" ${oyun.durum === 'Bitti' ? 'selected' : ''}>Bitti</option>
+              <option value="İstek Listesi" ${oyun.durum === 'İstek Listesi' ? 'selected' : ''}>İstek Listesi</option>
             </select>
-            <select id="durumFiltresi" onchange="oyunlariFiltrele()">
-                <option value="hepsi">Tüm Durumlar</option>
-                <option value="favoriler">Başucu Favorileri</option>
-                <option value="Oynanıyor">Oynanıyor</option>
-                <option value="Bitti">Bitti</option>
-                <option value="İstek Listesi">İstek Listesi</option>
-            </select>
-            <select id="siralamaSecimi" onchange="oyunlariFiltrele()">
-                <option value="varsayilan">Eklenme Sırası</option>
-                <option value="puan-azalan">Puan (Yüksekten Düşüğe)</option>
-                <option value="puan-artan">Puan (Düşükten Yükseğe)</option>
-                <option value="isim-artan">İsme Göre (A-Z)</option>
-            </select>
-        </div>
+            <button type="button" class="sil-butonu" onclick="oyunSilmeIslemi(${oyun.id})">Sil</button>
+          </div>
+        `;
+
+        kapsayici.appendChild(satir);
+      });
+    }
+
+    function oyunlariFiltrele() {
+      const arananMetin = document.getElementById('aramaKutusu').value.toLowerCase();
+      const secilenPlatform = document.getElementById('platformFiltresi').value;
+      const secilenDurum = document.getElementById('durumFiltresi').value;
+      const siralamaTuru = document.getElementById('siralamaSecimi').value;
+      const tumOyunlar = oyunlariGetir();
+
+      const filtrelenmis = tumOyunlar.filter(oyun => {
+        const notMetni = oyun.not ? oyun.not.toLowerCase() : '';
+        const oyunPlatformu = oyun.platform || 'PC';
+        const metinEslesti = oyun.baslik.toLowerCase().includes(arananMetin) ||
+                             oyun.kategori.toLowerCase().includes(arananMetin) ||
+                             oyunPlatformu.toLowerCase().includes(arananMetin) ||
+                             notMetni.includes(arananMetin);
+        const platformEslesti = secilenPlatform === 'hepsi' || oyunPlatformu === secilenPlatform;
+        const durumEslesti = secilenDurum === 'hepsi' ||
+                             (secilenDurum === 'favoriler' ? Boolean(oyun.favori) : oyun.durum === secilenDurum);
         
-        <div id="oyunKapsayici" class="oyun-liste-kapsayici"></div>
-    </main>
+        return metinEslesti && platformEslesti && durumEslesti;
+      });
 
-    <footer>
-        <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
-    </footer>
+      if (siralamaTuru === 'puan-azalan') {
+        filtrelenmis.sort((a, b) => (Number(b.puan) || 0) - (Number(a.puan) || 0));
+      } else if (siralamaTuru === 'puan-artan') {
+        filtrelenmis.sort((a, b) => (Number(a.puan) || 0) - (Number(b.puan) || 0));
+      } else if (siralamaTuru === 'isim-artan') {
+        filtrelenmis.sort((a, b) => a.baslik.localeCompare(b.baslik, 'tr'));
+      }
 
-    <script src="js/uygulama.js"></script>
-    <script>
-        function durumSinifiGetir(durum) {
-            if (durum === 'Oynanıyor') return 'durum-oynaniyor';
-            if (durum === 'Bitti') return 'durum-bitti';
-            if (durum === 'İstek Listesi') return 'durum-istek';
-            return '';
-        }
+      oyunlariEkranaBas(filtrelenmis);
+    }
 
-        function oyunlariEkranaBas(liste) {
-            const kapsayici = document.getElementById('oyunKapsayici');
-            const tumOyunlar = oyunlariGetir();
-            const oyunlar = liste || tumOyunlar;
+    function favoriIsaretle(oyunId) {
+      if (oyunFavoriDegistir(oyunId)) {
+        oyunlariFiltrele();
+      }
+    }
 
-            kapsayici.innerHTML = '';
+    function oyunSilmeIslemi(oyunId) {
+      if (confirm('Bu oyunu silmek istediğinize emin misiniz?')) {
+        oyunSil(oyunId);
+        oyunlariFiltrele();
+      }
+    }
 
-            if (tumOyunlar.length === 0) {
-                kapsayici.innerHTML = `
-                    <div class="bos-kutuphane-kutusu">
-                        <p>Kütüphanenizde henüz kayıtlı oyun bulunmamaktadır.</p>
-                        <div class="hizli-eylemler">
-                            <a href="oyun-ekle.html" class="birincil-baglanti">İlk Oyunu Ekle</a>
-                            <button type="button" class="ikincil-buton" onclick="ornekVeriBas()">Örnek Oyunları Yükle</button>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
+    function durumDegistir(oyunId, yeniDurum) {
+      oyunDurumGuncelle(oyunId, yeniDurum);
+      oyunlariFiltrele();
+    }
 
-            if (oyunlar.length === 0) {
-                kapsayici.innerHTML = '<p class="bos-mesaj">Aradığınız kriterlere uygun oyun bulunamadı.</p>';
-                return;
-            }
+    function puanDegistir(oyunId, yeniPuan) {
+      oyunPuanGuncelle(oyunId, yeniPuan);
+      oyunlariFiltrele();
+    }
 
-            oyunlar.forEach(oyun => {
-                const satir = document.createElement('div');
-                const durumSinifi = durumSinifiGetir(oyun.durum);
-                const mevcutPuan = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? oyun.puan : '';
-                const platformMetni = oyun.platform || 'PC';
-                const notBolumu = oyun.not ? `<p class="oyun-notu">${oyun.not}</p>` : '';
-                const favoriSinifi = oyun.favori ? 'favori-butonu aktif' : 'favori-butonu';
-                const favoriMetni = oyun.favori ? '★ Vitrinde' : '☆ Vitrine Ekle';
-                satir.className = `oyun-satiri ${durumSinifi}`;
+    function ornekVeriBas() {
+      ornekOyunlariYukle();
+      oyunlariFiltrele();
+    }
 
-                satir.innerHTML = `
-                    <div class="oyun-bilgi">
-                        <div class="oyun-baslik-grubu">
-                            <div class="oyun-baslik-satiri">
-                                <h3>${oyun.baslik}</h3>
-                                <span class="platform-etiketi">${platformMetni}</span>
-                            </div>
-                            <p>${oyun.kategori}</p>
-                            ${notBolumu}
-                        </div>
-                    </div>
-                    
-                    <div class="oyun-islemler">
-                        <button type="button" class="${favoriSinifi}" onclick="favoriIsaretle(${oyun.id})">${favoriMetni}</button>
-                        <div class="puan-duzenleme">
-                            <input type="number" class="puan-girdisi" min="1" max="10" value="${mevcutPuan}" placeholder="-" onchange="puanDegistir(${oyun.id}, this.value)">
-                            <span>/ 10</span>
-                        </div>
-                        <select class="durum-secimi" onchange="durumDegistir(${oyun.id}, this.value)">
-                            <option value="Oynanıyor" ${oyun.durum === 'Oynanıyor' ? 'selected' : ''}>Oynanıyor</option>
-                            <option value="Bitti" ${oyun.durum === 'Bitti' ? 'selected' : ''}>Bitti</option>
-                            <option value="İstek Listesi" ${oyun.durum === 'İstek Listesi' ? 'selected' : ''}>İstek Listesi</option>
-                        </select>
-                        <button type="button" class="sil-butonu" onclick="oyunSilmeIslemi(${oyun.id})">Sil</button>
-                    </div>
-                `;
-
-                kapsayici.appendChild(satir);
-            });
-        }
-
-        function oyunlariFiltrele() {
-            const arananMetin = document.getElementById('aramaKutusu').value.toLowerCase();
-            const secilenPlatform = document.getElementById('platformFiltresi').value;
-            const secilenDurum = document.getElementById('durumFiltresi').value;
-            const siralamaTuru = document.getElementById('siralamaSecimi').value;
-            const tumOyunlar = oyunlariGetir();
-
-            const filtrelenmis = tumOyunlar.filter(oyun => {
-                const notMetni = oyun.not ? oyun.not.toLowerCase() : '';
-                const oyunPlatformu = oyun.platform || 'PC';
-                const metinEslesti = oyun.baslik.toLowerCase().includes(arananMetin) ||
-                    oyun.kategori.toLowerCase().includes(arananMetin) ||
-                    oyunPlatformu.toLowerCase().includes(arananMetin) ||
-                    notMetni.includes(arananMetin);
-                const platformEslesti = secilenPlatform === 'hepsi' || oyunPlatformu === secilenPlatform;
-                const durumEslesti = secilenDurum === 'hepsi' ||
-                    (secilenDurum === 'favoriler' ? Boolean(oyun.favori) : oyun.durum === secilenDurum);
-                
-                return metinEslesti && platformEslesti && durumEslesti;
-            });
-
-            if (siralamaTuru === 'puan-azalan') {
-                filtrelenmis.sort((a, b) => (Number(b.puan) || 0) - (Number(a.puan) || 0));
-            } else if (siralamaTuru === 'puan-artan') {
-                filtrelenmis.sort((a, b) => (Number(a.puan) || 0) - (Number(b.puan) || 0));
-            } else if (siralamaTuru === 'isim-artan') {
-                filtrelenmis.sort((a, b) => a.baslik.localeCompare(b.baslik, 'tr'));
-            }
-
-            oyunlariEkranaBas(filtrelenmis);
-        }
-
-        function favoriIsaretle(oyunId) {
-            if (oyunFavoriDegistir(oyunId)) {
-                oyunlariFiltrele();
-            }
-        }
-
-        function oyunSilmeIslemi(oyunId) {
-            if (confirm('Bu oyunu silmek istediğinize emin misiniz?')) {
-                oyunSil(oyunId);
-                oyunlariFiltrele();
-            }
-        }
-
-        function durumDegistir(oyunId, yeniDurum) {
-            oyunDurumGuncelle(oyunId, yeniDurum);
-            oyunlariFiltrele();
-        }
-
-        function puanDegistir(oyunId, yeniPuan) {
-            oyunPuanGuncelle(oyunId, yeniPuan);
-            oyunlariFiltrele();
-        }
-
-        function ornekVeriBas() {
-            ornekOyunlariYukle();
-            oyunlariFiltrele();
-        }
-
-        document.addEventListener('DOMContentLoaded', () => oyunlariEkranaBas());
-    </script>
+    document.addEventListener('DOMContentLoaded', () => oyunlariEkranaBas());
+  </script>
 </body>
 </html>

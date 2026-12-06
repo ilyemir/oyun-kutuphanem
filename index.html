@@ -1,205 +1,220 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ana Sayfa - Oyun Kütüphanem</title>
-    <link rel="stylesheet" href="css/stil.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Sayfa - Oyun Kütüphanem</title>
+  <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-    <header>
-        <h1>Oyun Kütüphanem</h1>
-        <nav>
-            <a href="index.html" class="aktif">Ana Sayfa</a>
-            <a href="kutuphane.html">Kütüphane</a>
-            <a href="oyun-ekle.html">Oyun Ekle</a>
-            <a href="hakkinda.html">Hakkında</a>
-            <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
-        </nav>
-    </header>
+  <header>
+    <h1>Oyun Kütüphanem</h1>
+    <nav>
+      <a href="index.html" class="aktif">
+        <img src="img/anasayfa.jpg" alt="Ana Sayfa" class="nav-ikon">
+        <span>Ana Sayfa</span>
+      </a>
+      <a href="kutuphane.html">
+        <img src="img/kutuphane.jpg" alt="Kütüphane" class="nav-ikon">
+        <span>Kütüphane</span>
+      </a>
+      <a href="oyun-ekle.html">
+        <img src="img/ekle.jpeg" alt="Oyun Ekle" class="nav-ikon">
+        <span>Oyun Ekle</span>
+      </a>
+      <a href="hakkinda.html">
+        <img src="img/hakkinda.png" alt="Hakkında" class="nav-ikon">
+        <span>Hakkında</span>
+      </a>
+      <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
+    </nav>
+  </header>
 
-    <main>
-        <section id="tanitim" class="bolum-kutu">
-            <h2>Hoş Geldiniz</h2>
-            <p>Oyun Kütüphanem; oynadığınız, bitirdiğiniz veya oynamayı planladığınız dijital oyunları tek bir yerden takip etmenizi sağlayan kişisel backlog yönetim platformudur.</p>
-            <div class="hizli-eylemler">
-                <a href="oyun-ekle.html" class="birincil-baglanti">Yeni Oyun Ekle</a>
-                <button type="button" id="ornekYukleAnaSayfa" class="ikincil-buton">Örnek Oyunları Yükle</button>
+  <main>
+    <section id="tanitim" class="bolum-kutu">
+      <h2>Hoş Geldiniz</h2>
+      <p>Oyun Kütüphanem; oynadığınız, bitirdiğiniz veya oynamayı planladığınız dijital oyunları tek bir yerden takip etmenizi sağlayan kişisel backlog yönetim platformudur.</p>
+      <div class="hizli-eylemler">
+        <a href="oyun-ekle.html" class="birincil-baglanti">Yeni Oyun Ekle</a>
+        <button type="button" id="ornekYukleAnaSayfa" class="ikincil-buton">Örnek Oyunları Yükle</button>
+      </div>
+    </section>
+
+    <section id="favoriVitrini" class="bolum-kutu">
+      <div class="bolum-baslik-satiri">
+        <h2>Başucu Oyunlarım</h2>
+        <a href="kutuphane.html" class="kucuk-baglanti">Vitrini Düzenle &rarr;</a>
+      </div>
+      <div id="favoriIzgarasi" class="favori-izgarasi"></div>
+    </section>
+
+    <section id="istatistikler" class="bolum-kutu">
+      <div class="bolum-baslik-ikonlu">
+        <img src="img/istatistik.jpeg" alt="Kütüphane Özeti" class="bolum-ikon">
+        <h2>Kütüphane Özeti</h2>
+      </div>
+      <div class="istatistik-izgarasi">
+        <div class="istatistik-karti">
+          <span id="toplamOyun" class="istatistik-sayi">0</span>
+          <span class="istatistik-etiket">Toplam Oyun</span>
+        </div>
+        <div class="istatistik-karti">
+          <span id="bitenOyun" class="istatistik-sayi">0</span>
+          <span class="istatistik-etiket">Bitirilen</span>
+        </div>
+        <div class="istatistik-karti">
+          <span id="istekOyun" class="istatistik-sayi">0</span>
+          <span class="istatistik-etiket">İstek Listesi</span>
+        </div>
+        <div class="istatistik-karti">
+          <span id="ortalamaPuan" class="istatistik-sayi">-</span>
+          <span class="istatistik-etiket">Ortalama Puan</span>
+        </div>
+      </div>
+
+      <div class="puan-dagilim-kutusu">
+        <div class="bolum-baslik-satiri">
+          <h3>Puan Dağılımı</h3>
+          <span id="puanlananSayisi" class="istatistik-etiket">0 Puanlı Oyun</span>
+        </div>
+        <div id="histogramIzgarasi" class="histogram-izgarasi"></div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="bolum-kutu">
+      <h2>Platform Özellikleri</h2>
+      <div class="ozellik-izgarasi">
+        <div class="ozellik-karti">
+          <h3>Geniş Oyun Kataloğu</h3>
+          <p>250 popüler oyundan oluşan yerel veri listesi ile oyun adını seçtiğiniz anda tür bilgisi otomatik olarak doldurulur.</p>
+        </div>
+        <div class="ozellik-karti">
+          <h3>Platform ve Durum Takibi</h3>
+          <p>Oyunlarınızı PC, konsol veya mobil platformlara ve Oynanıyor, Bitti, İstek Listesi durumlarına göre ayırabilirsiniz.</p>
+        </div>
+        <div class="ozellik-karti">
+          <h3>Anlık Arama ve Sıralama</h3>
+          <p>Kütüphanenizdeki oyunları isme, türe, platforma, inceleme notuna veya verdiğiniz puana göre saniyeler içinde filtreleyebilirsiniz.</p>
+        </div>
+        <div class="ozellik-karti">
+          <h3>Yerel Kayıt ve Tema Desteği</h3>
+          <p>Eklediğiniz tüm oyunlar tarayıcı hafızasında güvenle saklanır ve tek tıkla açık veya koyu tema arasında geçiş yapabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
+  </footer>
+
+  <script src="js/uygulama.js"></script>
+  <script>
+    function favoriVitrininiGuncelle(oyunlar) {
+      const izgara = document.getElementById('favoriIzgarasi');
+      const favoriler = oyunlar.filter(oyun => oyun.favori).slice(0, 4);
+      izgara.innerHTML = '';
+
+      for (let i = 0; i < 4; i++) {
+        const oyun = favoriler[i];
+        const kart = document.createElement('div');
+
+        if (oyun) {
+          const puanMetni = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? `${oyun.puan} / 10` : 'Puansız';
+          const platformMetni = oyun.platform || 'PC';
+          kart.className = 'favori-karti';
+          kart.innerHTML = `
+            <div class="favori-ust">
+              <span class="favori-sira">#0${i + 1}</span>
+              <span class="favori-puan">${puanMetni}</span>
             </div>
-        </section>
-
-        <section id="favoriVitrini" class="bolum-kutu">
-            <div class="bolum-baslik-satiri">
-                <h2>Başucu Oyunlarım</h2>
-                <a href="kutuphane.html" class="kucuk-baglanti">Vitrini Düzenle &rarr;</a>
+            <h3>${oyun.baslik}</h3>
+            <p class="favori-tur">${oyun.kategori}</p>
+            <div class="favori-alt">
+              <span class="favori-durum">${oyun.durum}</span>
+              <span class="platform-etiketi">${platformMetni}</span>
             </div>
-            <div id="favoriIzgarasi" class="favori-izgarasi"></div>
-        </section>
-
-        <section id="istatistikler" class="bolum-kutu">
-            <h2>Kütüphane Özeti</h2>
-            <div class="istatistik-izgarasi">
-                <div class="istatistik-karti">
-                    <span id="toplamOyun" class="istatistik-sayi">0</span>
-                    <span class="istatistik-etiket">Toplam Oyun</span>
-                </div>
-                <div class="istatistik-karti">
-                    <span id="bitenOyun" class="istatistik-sayi">0</span>
-                    <span class="istatistik-etiket">Bitirilen</span>
-                </div>
-                <div class="istatistik-karti">
-                    <span id="istekOyun" class="istatistik-sayi">0</span>
-                    <span class="istatistik-etiket">İstek Listesi</span>
-                </div>
-                <div class="istatistik-karti">
-                    <span id="ortalamaPuan" class="istatistik-sayi">-</span>
-                    <span class="istatistik-etiket">Ortalama Puan</span>
-                </div>
-            </div>
-
-            <div class="puan-dagilim-kutusu">
-                <div class="bolum-baslik-satiri">
-                    <h3>Puan Dağılımı</h3>
-                    <span id="puanlananSayisi" class="istatistik-etiket">0 Puanlı Oyun</span>
-                </div>
-                <div id="histogramIzgarasi" class="histogram-izgarasi"></div>
-            </div>
-        </section>
-
-        <section id="ozellikler" class="bolum-kutu">
-            <h2>Platform Özellikleri</h2>
-            <div class="ozellik-izgarasi">
-                <div class="ozellik-karti">
-                    <h3>Geniş Oyun Kataloğu</h3>
-                    <p>250 popüler oyundan oluşan yerel veri listesi ile oyun adını seçtiğiniz anda tür bilgisi otomatik olarak doldurulur.</p>
-                </div>
-                <div class="ozellik-karti">
-                    <h3>Platform ve Durum Takibi</h3>
-                    <p>Oyunlarınızı PC, konsol veya mobil platformlara ve Oynanıyor, Bitti, İstek Listesi durumlarına göre ayırabilirsiniz.</p>
-                </div>
-                <div class="ozellik-karti">
-                    <h3>Anlık Arama ve Sıralama</h3>
-                    <p>Kütüphanenizdeki oyunları isme, türe, platforma, inceleme notuna veya verdiğiniz puana göre saniyeler içinde filtreleyebilirsiniz.</p>
-                </div>
-                <div class="ozellik-karti">
-                    <h3>Yerel Kayıt ve Tema Desteği</h3>
-                    <p>Eklediğiniz tüm oyunlar tarayıcı hafızasında güvenle saklanır ve tek tıkla açık veya koyu tema arasında geçiş yapabilirsiniz.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
-    </footer>
-
-    <script src="js/uygulama.js"></script>
-    <script>
-        function favoriVitrininiGuncelle(oyunlar) {
-            const izgara = document.getElementById('favoriIzgarasi');
-            const favoriler = oyunlar.filter(oyun => oyun.favori).slice(0, 4);
-            izgara.innerHTML = '';
-
-            for (let i = 0; i < 4; i++) {
-                const oyun = favoriler[i];
-                const kart = document.createElement('div');
-
-                if (oyun) {
-                    const puanMetni = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? `${oyun.puan} / 10` : 'Puansız';
-                    const platformMetni = oyun.platform || 'PC';
-                    kart.className = 'favori-karti';
-                    kart.innerHTML = `
-                        <div class="favori-ust">
-                            <span class="favori-sira">#0${i + 1}</span>
-                            <span class="favori-puan">${puanMetni}</span>
-                        </div>
-                        <h3>${oyun.baslik}</h3>
-                        <p class="favori-tur">${oyun.kategori}</p>
-                        <div class="favori-alt">
-                            <span class="favori-durum">${oyun.durum}</span>
-                            <span class="platform-etiketi">${platformMetni}</span>
-                        </div>
-                    `;
-                } else {
-                    kart.className = 'favori-karti favori-bos-slot';
-                    kart.innerHTML = `
-                        <span class="favori-sira">#0${i + 1}</span>
-                        <p>Boş Vitrin Slotu</p>
-                        <a href="kutuphane.html">Kütüphaneden Seç</a>
-                    `;
-                }
-
-                izgara.appendChild(kart);
-            }
+          `;
+        } else {
+          kart.className = 'favori-karti favori-bos-slot';
+          kart.innerHTML = `
+            <span class="favori-sira">#0${i + 1}</span>
+            <p>Boş Vitrin Slotu</p>
+            <a href="kutuphane.html">Kütüphaneden Seç</a>
+          `;
         }
 
-        function puanDagiliminiGuncelle(puanliOyunlar) {
-            const izgarasi = document.getElementById('histogramIzgarasi');
-            const sayacEtiketi = document.getElementById('puanlananSayisi');
-            izgarasi.innerHTML = '';
-            sayacEtiketi.textContent = `${puanliOyunlar.length} Puanlı Oyun`;
+        izgara.appendChild(kart);
+      }
+    }
 
-            const dagilim = Array(10).fill(0);
-            puanliOyunlar.forEach(oyun => {
-                const tamPuan = Math.round(Number(oyun.puan));
-                if (tamPuan >= 1 && tamPuan <= 10) {
-                    dagilim[tamPuan - 1]++;
-                }
-            });
+    function puanDagiliminiGuncelle(puanliOyunlar) {
+      const izgarasi = document.getElementById('histogramIzgarasi');
+      const sayacEtiketi = document.getElementById('puanlananSayisi');
+      izgarasi.innerHTML = '';
+      sayacEtiketi.textContent = `${puanliOyunlar.length} Puanlı Oyun`;
 
-            const enYuksekAdet = Math.max(...dagilim, 1);
-
-            dagilim.forEach((adet, indeks) => {
-                const puanDegeri = indeks + 1;
-                const yukseklikYuzdesi = adet > 0 ? Math.max((adet / enYuksekAdet) * 100, 12) : 4;
-
-                const sutun = document.createElement('div');
-                sutun.className = 'histogram-sutun';
-                sutun.title = `${puanDegeri} Puan: ${adet} oyun`;
-
-                sutun.innerHTML = `
-                    <span class="histogram-adet">${adet > 0 ? adet : ''}</span>
-                    <div class="histogram-cubuk-alani">
-                        <div class="histogram-cubuk ${adet > 0 ? 'dolu' : ''}" style="height: ${yukseklikYuzdesi}%"></div>
-                    </div>
-                    <span class="histogram-etiket">${puanDegeri}</span>
-                `;
-
-                izgarasi.appendChild(sutun);
-            });
+      const dagilim = Array(10).fill(0);
+      puanliOyunlar.forEach(oyun => {
+        const tamPuan = Math.round(Number(oyun.puan));
+        if (tamPuan >= 1 && tamPuan <= 10) {
+          dagilim[tamPuan - 1]++;
         }
+      });
 
-        function istatistikleriGuncelle() {
-            const oyunlar = oyunlariGetir();
-            
-            const toplam = oyunlar.length;
-            const biten = oyunlar.filter(oyun => oyun.durum === 'Bitti').length;
-            const istek = oyunlar.filter(oyun => oyun.durum === 'İstek Listesi').length;
-            const puanliOyunlar = oyunlar.filter(oyun => oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan));
+      const enYuksekAdet = Math.max(...dagilim, 1);
 
-            document.getElementById('toplamOyun').textContent = toplam;
-            document.getElementById('bitenOyun').textContent = biten;
-            document.getElementById('istekOyun').textContent = istek;
+      dagilim.forEach((adet, indeks) => {
+        const puanDegeri = indeks + 1;
+        const yukseklikYuzdesi = adet > 0 ? Math.max((adet / enYuksekAdet) * 100, 12) : 4;
 
-            if (puanliOyunlar.length > 0) {
-                const puanToplami = puanliOyunlar.reduce((toplamDeger, oyun) => toplamDeger + Number(oyun.puan), 0);
-                const ortalama = (puanToplami / puanliOyunlar.length).toFixed(1);
-                document.getElementById('ortalamaPuan').textContent = ortalama;
-            } else {
-                document.getElementById('ortalamaPuan').textContent = '-';
-            }
+        const sutun = document.createElement('div');
+        sutun.className = 'histogram-sutun';
+        sutun.title = `${puanDegeri} Puan: ${adet} oyun`;
 
-            favoriVitrininiGuncelle(oyunlar);
-            puanDagiliminiGuncelle(puanliOyunlar);
-        }
+        sutun.innerHTML = `
+          <span class="histogram-adet">${adet > 0 ? adet : ''}</span>
+          <div class="histogram-cubuk-alani">
+            <div class="histogram-cubuk ${adet > 0 ? 'dolu' : ''}" style="height: ${yukseklikYuzdesi}%"></div>
+          </div>
+          <span class="histogram-etiket">${puanDegeri}</span>
+        `;
 
-        document.getElementById('ornekYukleAnaSayfa').addEventListener('click', function() {
-            ornekOyunlariYukle();
-            istatistikleriGuncelle();
-            alert('16 örnek oyun kütüphaneye eklendi.');
-        });
+        izgarasi.appendChild(sutun);
+      });
+    }
 
-        document.addEventListener('DOMContentLoaded', istatistikleriGuncelle);
-    </script>
+    function istatistikleriGuncelle() {
+      const oyunlar = oyunlariGetir();
+      
+      const toplam = oyunlar.length;
+      const biten = oyunlar.filter(oyun => oyun.durum === 'Bitti').length;
+      const istek = oyunlar.filter(oyun => oyun.durum === 'İstek Listesi').length;
+      const puanliOyunlar = oyunlar.filter(oyun => oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan));
+
+      document.getElementById('toplamOyun').textContent = toplam;
+      document.getElementById('bitenOyun').textContent = biten;
+      document.getElementById('istekOyun').textContent = istek;
+
+      if (puanliOyunlar.length > 0) {
+        const puanToplami = puanliOyunlar.reduce((toplamDeger, oyun) => toplamDeger + Number(oyun.puan), 0);
+        const ortalama = (puanToplami / puanliOyunlar.length).toFixed(1);
+        document.getElementById('ortalamaPuan').textContent = ortalama;
+      } else {
+        document.getElementById('ortalamaPuan').textContent = '-';
+      }
+
+      favoriVitrininiGuncelle(oyunlar);
+      puanDagiliminiGuncelle(puanliOyunlar);
+    }
+
+    document.getElementById('ornekYukleAnaSayfa').addEventListener('click', function() {
+      ornekOyunlariYukle();
+      istatistikleriGuncelle();
+      alert('16 örnek oyun kütüphaneye eklendi.');
+    });
+
+    document.addEventListener('DOMContentLoaded', istatistikleriGuncelle);
+  </script>
 </body>
 </html>

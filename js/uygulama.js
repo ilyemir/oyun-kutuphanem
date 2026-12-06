@@ -7,13 +7,14 @@ function oyunlariKaydet(oyunListesi) {
     localStorage.setItem('oyunKutuphanem', JSON.stringify(oyunListesi));
 }
 
-function oyunEkle(baslik, kategori, durum, puan, not) {
+function oyunEkle(baslik, kategori, platform, durum, puan, not) {
     const oyunlar = oyunlariGetir();
 
     const yeniOyun = {
         id: Date.now(),
         baslik: baslik,
         kategori: kategori,
+        platform: platform || 'PC',
         durum: durum,
         puan: puan !== '' && puan !== null ? Number(puan) : null,
         not: not || '',
@@ -75,51 +76,168 @@ function oyunFavoriDegistir(oyunId) {
 
 function ornekOyunlariYukle() {
     const mevcutOyunlar = oyunlariGetir();
+    const mevcutFavoriSayisi = mevcutOyunlar.filter(o => o.favori).length;
     const baslangicZamani = Date.now();
+
     const ornekListe = [
         {
             id: baslangicZamani + 1,
             baslik: 'The Witcher 3: Wild Hunt',
             kategori: 'RPG, Açık Dünya',
+            platform: 'PC',
             durum: 'Bitti',
             puan: 10,
-            not: 'Ana hikaye ve ek paketler tamamlandı.',
-            favori: true
+            not: 'Ana hikaye, Hearts of Stone ve Blood and Wine ek paketleri %100 tamamlandı.',
+            favori: mevcutFavoriSayisi === 0
         },
         {
             id: baslangicZamani + 2,
-            baslik: 'Cyberpunk 2077',
-            kategori: 'RPG, Aksiyon',
+            baslik: 'Red Dead Redemption 2',
+            kategori: 'Açık Dünya, Aksiyon-Macera',
+            platform: 'PC',
             durum: 'Bitti',
-            puan: 9,
-            not: 'Phantom Liberty genişleme paketi ile birlikte bitirildi.',
-            favori: true
+            puan: 10,
+            not: 'Atmosferi ve karakter derinliğiyle başyapıt seviyesinde.',
+            favori: mevcutFavoriSayisi === 0
         },
         {
             id: baslangicZamani + 3,
-            baslik: 'Metro Exodus Enhanced Edition',
-            kategori: 'FPS, Açık Dünya, Hayatta Kalma',
-            durum: 'Oynanıyor',
-            puan: 8,
-            not: 'Hazar bölümü devam ediyor.',
-            favori: false
+            baslik: 'Cyberpunk 2077',
+            kategori: 'RPG, Aksiyon',
+            platform: 'PC',
+            durum: 'Bitti',
+            puan: 9,
+            not: 'Phantom Liberty genişleme paketi ve 2.1 güncellemesi ile bitirildi.',
+            favori: mevcutFavoriSayisi === 0
         },
         {
             id: baslangicZamani + 4,
             baslik: 'Celeste',
             kategori: 'Indie, Platform',
+            platform: 'PC',
             durum: 'Bitti',
             puan: 9,
-            not: 'Tüm ana bölümler tamamlandı.',
-            favori: true
+            not: 'B-Side bölümleri ve müzikleri inanılmaz iyi.',
+            favori: mevcutFavoriSayisi === 0
         },
         {
             id: baslangicZamani + 5,
+            baslik: 'The Last of Us Part I',
+            kategori: 'Aksiyon-Macera, Hayatta Kalma',
+            platform: 'PlayStation',
+            durum: 'Bitti',
+            puan: 9,
+            not: 'Anlatı temposu ve sahne geçişleri kusursuz.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 6,
+            baslik: 'God of War Ragnarök',
+            kategori: 'Aksiyon-Macera',
+            platform: 'PlayStation',
+            durum: 'Bitti',
+            puan: 8,
+            not: 'Dövüş mekanikleri ve boss savaşları çok tatmin edici.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 7,
+            baslik: 'Metro Exodus Enhanced Edition',
+            kategori: 'FPS, Açık Dünya, Hayatta Kalma',
+            platform: 'PC',
+            durum: 'Oynanıyor',
+            puan: 8,
+            not: 'Hazar Denizi bölümü devam ediyor, atmosfer çok gergin.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 8,
+            baslik: 'Detroit: Become Human',
+            kategori: 'İnteraktif Drama, Macera',
+            platform: 'PC',
+            durum: 'Bitti',
+            puan: 8,
+            not: 'Farklı sonları görmek için ikinci kez oynandı.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 9,
+            baslik: 'Hollow Knight',
+            kategori: 'Metroidvania, Indie',
+            platform: 'Nintendo',
+            durum: 'Oynanıyor',
+            puan: 8,
+            not: 'Deepnest haritası keşfediliyor.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 10,
+            baslik: 'Omori',
+            kategori: 'Indie, Psikolojik Korku, RPG',
+            platform: 'PC',
+            durum: 'Bitti',
+            puan: 9,
+            not: 'Hikaye kurgusu ve sanat tarzı çok etkileyici.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 11,
+            baslik: 'Hades',
+            kategori: 'Roguelike, Aksiyon, Indie',
+            platform: 'Nintendo',
+            durum: 'Bitti',
+            puan: 7,
+            not: 'Hızlı tempolu, kısa molalarda oynamak için birebir.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 12,
+            baslik: 'Forza Horizon 5',
+            kategori: 'Yarış, Açık Dünya',
+            platform: 'Xbox',
+            durum: 'Oynanıyor',
+            puan: 7,
+            not: 'Haftalık sezon görevleri yapılıyor.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 13,
+            baslik: 'Watch Dogs 2',
+            kategori: 'Açık Dünya, Aksiyon, Gizlilik',
+            platform: 'PC',
+            durum: 'Bitti',
+            puan: 6,
+            not: 'Açık dünya etkinlikleri keyifli ama hikaye ortalama.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 14,
+            baslik: 'Brawl Stars',
+            kategori: 'Mobil, Aksiyon, Çok Oyunculu',
+            platform: 'Mobil',
+            durum: 'Oynanıyor',
+            puan: 5,
+            not: 'Arkadaşlarla rekabetçi maçlar için yüklü.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 15,
             baslik: 'Baldur\'s Gate 3',
             kategori: 'CRPG, Strateji',
+            platform: 'PC',
             durum: 'İstek Listesi',
             puan: null,
-            not: 'Dönem sonu projeleri sonrasında başlanacak.',
+            not: 'Finaller bittikten sonra başlanacak.',
+            favori: false
+        },
+        {
+            id: baslangicZamani + 16,
+            baslik: 'Elden Ring',
+            kategori: 'Souls-like, Aksiyon RPG',
+            platform: 'PlayStation',
+            durum: 'İstek Listesi',
+            puan: null,
+            not: 'Shadow of the Erdtree paketi ile birlikte alınacak.',
             favori: false
         }
     ];

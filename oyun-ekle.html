@@ -1,104 +1,89 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oyun Ekle - Oyun Kütüphanem</title>
-    <link rel="stylesheet" href="css/stil.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkında - Oyun Kütüphanem</title>
+  <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-    <header>
-        <h1>Oyun Kütüphanem</h1>
-        <nav>
-            <a href="index.html">Ana Sayfa</a>
-            <a href="kutuphane.html">Kütüphane</a>
-            <a href="oyun-ekle.html" class="aktif">Oyun Ekle</a>
-            <a href="hakkinda.html">Hakkında</a>
-            <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
-        </nav>
-    </header>
+  <header>
+    <h1>Oyun Kütüphanem</h1>
+    <nav>
+      <a href="index.html">
+        <img src="img/anasayfa.jpg" alt="Ana Sayfa" class="nav-ikon">
+        <span>Ana Sayfa</span>
+      </a>
+      <a href="kutuphane.html">
+        <img src="img/kutuphane.jpg" alt="Kütüphane" class="nav-ikon">
+        <span>Kütüphane</span>
+      </a>
+      <a href="oyun-ekle.html">
+        <img src="img/ekle.jpeg" alt="Oyun Ekle" class="nav-ikon">
+        <span>Oyun Ekle</span>
+      </a>
+       <a href="hakkinda.html">
+        <img src="img/hakkinda.png" alt="Hakkında" class="nav-ikon">
+        <span>Hakkında</span>
+      </a>
+      <button type="button" id="temaButonu" class="tema-butonu">Açık Tema</button>
+    </nav>
+  </header>
 
-    <main>
-        <section class="bolum-kutu">
-            <h2>Yeni Oyun Ekle</h2>
-            <form id="oyunEkleForm">
-                <label for="oyunBaslik">Oyun Adı (Listeden seçiniz veya yazınız):</label>
-                <input type="text" id="oyunBaslik" list="oyunListesi" placeholder="Örn: Cyberpunk 2077" autocomplete="off" required>
-                <datalist id="oyunListesi"></datalist>
-                
-                <label for="oyunKategori">Kategori / Tür:</label>
-                <input type="text" id="oyunKategori" placeholder="Örn: RPG, Aksiyon" required>
+  <main>
+    <section class="bolum-kutu">
+      <h2>Proje Hakkında</h2>
+      <p>Oyun Kütüphanem, oyuncuların oynadıkları, bitirdikleri veya gelecekte oynamayı planladıkları dijital oyunları kişisel bir takip listesinde organize etmelerini sağlayan web tabanlı bir oyun backlog yönetim platformudur.</p>
+    </section>
 
-                <label for="oyunPlatform">Platform:</label>
-                <select id="oyunPlatform">
-                    <option value="PC">PC</option>
-                    <option value="PlayStation">PlayStation</option>
-                    <option value="Xbox">Xbox</option>
-                    <option value="Nintendo">Nintendo</option>
-                    <option value="Mobil">Mobil</option>
-                </select>
+    <section class="bolum-kutu">
+      <h2>Teknik Yapı</h2>
+      <div class="tablo-kutu">
+        <table>
+          <caption>Kullanılan Teknolojiler ve Modüller</caption>
+          <thead>
+            <tr>
+              <th>Katman</th>
+              <th>Teknoloji</th>
+              <th>Uygulama Alanı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Yapı</td>
+              <td>HTML5</td>
+              <td>Anlamsal sayfa iskeleti, form doğrulama ve 250 oyunluk otomatik tamamlama kataloğu</td>
+            </tr>
+            <tr>
+              <td>Tasarım</td>
+              <td>CSS3</td>
+              <td>CSS değişkenleri, Grid, Flexbox, özel Redaction yazı tipleri, puan histogramı ve mobil uyumluluk</td>
+            </tr>
+            <tr>
+              <td>Etkileşim</td>
+              <td>JavaScript (ES6+)</td>
+              <td>CRUD işlemleri, platform/durum filtreleme, başucu vitrin seçimi ve LocalStorage veri kalıcılığı</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-                <label for="oyunDurum">Oynama Durumu:</label>
-                <select id="oyunDurum">
-                    <option value="Oynanıyor">Oynanıyor</option>
-                    <option value="Bitti">Bitti</option>
-                    <option value="İstek Listesi">İstek Listesi</option>
-                </select>
+    <section class="bolum-kutu">
+      <h2>Geliştirici Bilgileri</h2>
+      <p><strong>Geliştirici:</strong> Ramazan Emir Alkan</p>
+      <p><strong>Öğrenci No:</strong> 25290369</p>
+      <p><strong>Ders:</strong> BLM2537 Ağ Tabanlı Programlamaya Giriş</p>
+      <p class="depo-baglantisi">
+        <a href="https://github.com/ilyemir/oyun-kutuphanem" target="_blank">GitHub Deposu &rarr;</a>
+      </p>
+    </section>
+  </main>
 
-                <label for="oyunPuan">Puanınız (1-10):</label>
-                <input type="number" id="oyunPuan" min="1" max="10" placeholder="8">
+  <footer>
+    <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
+  </footer>
 
-                <label for="oyunNot">Kısa İnceleme / İlerleme Notu (İsteğe bağlı):</label>
-                <textarea id="oyunNot" rows="3" placeholder="Oyun hakkındaki incelemenizi veya ilerleme notunuzu yazabilirsiniz..."></textarea>
-
-                <button type="submit">Oyunu Kaydet</button>
-            </form>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
-    </footer>
-
-    <script src="js/oyun-verisi.js"></script>
-    <script src="js/uygulama.js"></script>
-    <script>
-        const oyunGirdisi = document.getElementById('oyunBaslik');
-        const kategoriGirdisi = document.getElementById('oyunKategori');
-        const veriListesi = document.getElementById('oyunListesi');
-
-        document.addEventListener('DOMContentLoaded', function() {
-            OYUN_KATALOGU.forEach(oyun => {
-                const secenek = document.createElement('option');
-                secenek.value = oyun.ad;
-                veriListesi.appendChild(secenek);
-            });
-        });
-
-        oyunGirdisi.addEventListener('input', function() {
-            const girilenDeger = oyunGirdisi.value.trim().toLowerCase();
-            const eslesenOyun = OYUN_KATALOGU.find(oyun => oyun.ad.toLowerCase() === girilenDeger);
-            
-            if (eslesenOyun) {
-                kategoriGirdisi.value = eslesenOyun.tur;
-            }
-        });
-
-        document.getElementById('oyunEkleForm').addEventListener('submit', function(olay) {
-            olay.preventDefault();
-
-            const baslik = oyunGirdisi.value.trim();
-            const kategori = kategoriGirdisi.value.trim();
-            const platform = document.getElementById('oyunPlatform').value;
-            const durum = document.getElementById('oyunDurum').value;
-            const puan = document.getElementById('oyunPuan').value;
-            const not = document.getElementById('oyunNot').value.trim();
-
-            oyunEkle(baslik, kategori, platform, durum, puan, not);
-
-            alert('Oyun kütüphaneye eklendi.');
-            window.location.href = 'kutuphane.html';
-        });
-    </script>
+  <script src="js/uygulama.js"></script>
 </body>
 </html>
