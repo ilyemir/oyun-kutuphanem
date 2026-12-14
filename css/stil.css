@@ -1014,3 +1014,209 @@ body.acik-tema .bolum-ikon {
   filter: contrast(3);
   mix-blend-mode: multiply;
 }
+.gizli {
+  display: none !important;
+}
+
+.kutuphane-ust-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kutuphane-ust-satir h2 {
+  margin-bottom: 0;
+}
+
+.rastgele-buton {
+  border-color: var(--vurgu-mavi);
+  color: var(--vurgu-mavi);
+}
+
+.rastgele-buton:hover {
+  background-color: var(--kart-hover);
+}
+
+.oneri-kutusu {
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--vurgu-mavi);
+  border-left: 4px solid var(--vurgu-kirmizi);
+  border-radius: 4px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.oneri-ic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.oneri-etiket {
+  font-family: 'Redaction20', serif;
+  font-size: 0.75rem;
+  color: var(--vurgu-mavi);
+  letter-spacing: 0.6px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.oneri-metin h3 {
+  font-family: 'Redaction35', serif;
+  font-size: 1.25rem;
+  color: var(--metin-ana);
+  margin-bottom: 2px;
+}
+
+.oneri-metin p,
+.oneri-uyari {
+  font-size: 0.88rem;
+  color: var(--metin-ikincil);
+}
+
+.oneri-eylemler {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tiklanabilir-baslik {
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.tiklanabilir-baslik:hover {
+  color: var(--vurgu-mavi);
+}
+
+.saat-etiketi {
+  font-family: 'Redaction20', serif;
+  font-size: 0.75rem;
+  color: var(--vurgu-yesil);
+  border: 1px solid var(--kenarlik-rengi);
+  background-color: var(--arka-plan-rengi);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.duzenle-butonu {
+  font-family: 'Redaction20', serif;
+  font-size: 0.82rem;
+  background-color: var(--arka-plan-rengi);
+  color: var(--metin-ana);
+  border: 1px solid var(--kenarlik-rengi);
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.duzenle-butonu:hover {
+  border-color: var(--vurgu-mavi);
+  color: var(--vurgu-mavi);
+}
+
+.modal-arka-plan {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 10, 15, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-kutu {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: 6px;
+  padding: 22px;
+}
+
+.modal-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--kenarlik-rengi);
+}
+
+.modal-ust h3 {
+  font-family: 'Redaction35', serif;
+  font-size: 1.35rem;
+  color: var(--metin-ana);
+}
+
+.modal-meta {
+  font-size: 0.85rem;
+  color: var(--metin-ikincil);
+  margin-top: 4px;
+}
+
+.modal-kapat {
+  font-family: 'Redaction20', serif;
+  background: transparent;
+  color: var(--metin-ikincil);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.modal-kapat:hover {
+  color: var(--vurgu-kirmizi);
+  border-color: var(--vurgu-kirmizi);
+}
+
+.modal-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.modal-alan label {
+  font-family: 'Redaction20', serif;
+  font-size: 0.85rem;
+  color: var(--metin-ana);
+}
+
+.modal-alan input,
+.modal-alan textarea {
+  background-color: var(--arka-plan-rengi);
+  color: var(--metin-ana);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+
+.modal-alan input:focus,
+.modal-alan textarea:focus {
+  outline: none;
+  border-color: var(--vurgu-mavi);
+}
+
+.modal-aksiyonlar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-kaydet-buton {
+  border: none;
+  cursor: pointer;
+}

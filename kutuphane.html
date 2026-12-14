@@ -22,7 +22,7 @@
         <img src="img/ekle.jpeg" alt="Oyun Ekle" class="nav-ikon">
         <span>Oyun Ekle</span>
       </a>
-       <a href="hakkinda.html">
+      <a href="hakkinda.html">
         <img src="img/hakkinda.png" alt="Hakkında" class="nav-ikon">
         <span>Hakkında</span>
       </a>
@@ -31,7 +31,12 @@
   </header>
 
   <main>
-    <h2>Oyun Arşivi</h2>
+    <div class="kutuphane-ust-satir">
+      <h2>Oyun Arşivi</h2>
+      <button type="button" class="ikincil-buton rastgele-buton" onclick="neOynasamGoster()">Ne Oynasam?</button>
+    </div>
+
+    <div id="oneriKutusu" class="oneri-kutusu gizli"></div>
 
     <div class="kutuphane-arac-cubugu">
       <input type="text" id="aramaKutusu" placeholder="Oyun adı, tür veya inceleme notuna göre arayınız..." oninput="oyunlariFiltrele()">
@@ -57,9 +62,40 @@
         <option value="isim-artan">İsme Göre (A-Z)</option>
       </select>
     </div>
-    
+
     <div id="oyunKapsayici" class="oyun-liste-kapsayici"></div>
   </main>
+
+  <div id="detayModal" class="modal-arka-plan gizli" onclick="modalDisinaTiklandi(event)">
+    <div class="modal-kutu">
+      <div class="modal-ust">
+        <div>
+          <h3 id="modalOyunBaslik"></h3>
+          <p id="modalOyunMeta" class="modal-meta"></p>
+        </div>
+        <button type="button" class="modal-kapat" onclick="detayModaliKapat()">X</button>
+      </div>
+
+      <form id="detayFormu" onsubmit="detayKaydet(event)">
+        <input type="hidden" id="modalOyunId">
+
+        <div class="modal-alan">
+          <label for="modalSaat">Oynanan Süre (Saat)</label>
+          <input type="number" id="modalSaat" min="0" step="0.5" placeholder="Örn: 42.5">
+        </div>
+
+        <div class="modal-alan">
+          <label for="modalNot">İnceleme ve Notlar</label>
+          <textarea id="modalNot" rows="4" placeholder="Oyun hakkında kısa not veya incelemenizi yazınız..."></textarea>
+        </div>
+
+        <div class="modal-aksiyonlar">
+          <button type="button" class="ikincil-buton" onclick="detayModaliKapat()">İptal</button>
+          <button type="submit" class="birincil-baglanti modal-kaydet-buton">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer>
     <p>&copy; 2026 Oyun Kütüphanem &middot; BLM2537</p>
@@ -104,6 +140,9 @@
         const durumSinifi = durumSinifiGetir(oyun.durum);
         const mevcutPuan = oyun.puan !== null && oyun.puan !== '' && !isNaN(oyun.puan) ? oyun.puan : '';
         const platformMetni = oyun.platform || 'PC';
+        const saatEtiketi = oyun.saat !== null && oyun.saat !== undefined && oyun.saat !== ''
+          ? `<span class="saat-etiketi">${oyun.saat} sa</span>`
+          : '';
         const notBolumu = oyun.not ? `<p class="oyun-notu">${oyun.not}</p>` : '';
         const favoriSinifi = oyun.favori ? 'favori-butonu aktif' : 'favori-butonu';
         const favoriMetni = oyun.favori ? '★ Vitrinde' : '☆ Vitrine Ekle';
@@ -113,16 +152,18 @@
           <div class="oyun-bilgi">
             <div class="oyun-baslik-grubu">
               <div class="oyun-baslik-satiri">
-                <h3>${oyun.baslik}</h3>
+                <h3 class="tiklanabilir-baslik" onclick="detayModaliAc(${oyun.id})">${oyun.baslik}</h3>
                 <span class="platform-etiketi">${platformMetni}</span>
+                ${saatEtiketi}
               </div>
               <p>${oyun.kategori}</p>
               ${notBolumu}
             </div>
           </div>
-          
+
           <div class="oyun-islemler">
             <button type="button" class="${favoriSinifi}" onclick="favoriIsaretle(${oyun.id})">${favoriMetni}</button>
+            <button type="button" class="duzenle-butonu" onclick="detayModaliAc(${oyun.id})">Düzenle</button>
             <div class="puan-duzenleme">
               <input type="number" class="puan-girdisi" min="1" max="10" value="${mevcutPuan}" placeholder="-" onchange="puanDegistir(${oyun.id}, this.value)">
               <span>/ 10</span>
@@ -151,13 +192,13 @@
         const notMetni = oyun.not ? oyun.not.toLowerCase() : '';
         const oyunPlatformu = oyun.platform || 'PC';
         const metinEslesti = oyun.baslik.toLowerCase().includes(arananMetin) ||
-                             oyun.kategori.toLowerCase().includes(arananMetin) ||
-                             oyunPlatformu.toLowerCase().includes(arananMetin) ||
-                             notMetni.includes(arananMetin);
+          oyun.kategori.toLowerCase().includes(arananMetin) ||
+          oyunPlatformu.toLowerCase().includes(arananMetin) ||
+          notMetni.includes(arananMetin);
         const platformEslesti = secilenPlatform === 'hepsi' || oyunPlatformu === secilenPlatform;
         const durumEslesti = secilenDurum === 'hepsi' ||
-                             (secilenDurum === 'favoriler' ? Boolean(oyun.favori) : oyun.durum === secilenDurum);
-        
+          (secilenDurum === 'favoriler' ? Boolean(oyun.favori) : oyun.durum === secilenDurum);
+
         return metinEslesti && platformEslesti && durumEslesti;
       });
 
@@ -170,6 +211,78 @@
       }
 
       oyunlariEkranaBas(filtrelenmis);
+    }
+
+    function detayModaliAc(oyunId) {
+      const oyun = oyunlariGetir().find(o => o.id === oyunId);
+      if (!oyun) return;
+
+      document.getElementById('modalOyunId').value = oyun.id;
+      document.getElementById('modalOyunBaslik').textContent = oyun.baslik;
+      document.getElementById('modalOyunMeta').textContent = `${oyun.kategori} · ${oyun.platform || 'PC'} · ${oyun.durum}`;
+      document.getElementById('modalSaat').value = oyun.saat !== null && oyun.saat !== undefined ? oyun.saat : '';
+      document.getElementById('modalNot').value = oyun.not || '';
+
+      document.getElementById('detayModal').classList.remove('gizli');
+    }
+
+    function detayModaliKapat() {
+      document.getElementById('detayModal').classList.add('gizli');
+    }
+
+    function modalDisinaTiklandi(olay) {
+      if (olay.target.id === 'detayModal') {
+        detayModaliKapat();
+      }
+    }
+
+    function detayKaydet(olay) {
+      olay.preventDefault();
+      const oyunId = Number(document.getElementById('modalOyunId').value);
+      const yeniSaat = document.getElementById('modalSaat').value;
+      const yeniNot = document.getElementById('modalNot').value;
+
+      if (oyunDetayGuncelle(oyunId, yeniSaat, yeniNot)) {
+        detayModaliKapat();
+        oyunlariFiltrele();
+      }
+    }
+
+    function neOynasamGoster() {
+      const kutu = document.getElementById('oneriKutusu');
+      const tumOyunlar = oyunlariGetir();
+      const adaylar = tumOyunlar.filter(o => o.durum === 'İstek Listesi' || o.durum === 'Oynanıyor');
+      const havuz = adaylar.length > 0 ? adaylar : tumOyunlar;
+
+      if (havuz.length === 0) {
+        kutu.innerHTML = '<p class="oneri-uyari">Öneri yapılabilmesi için kütüphanede en az bir oyun bulunmalıdır.</p>';
+        kutu.classList.remove('gizli');
+        return;
+      }
+
+      const secilen = havuz[Math.floor(Math.random() * havuz.length)];
+      const platformMetni = secilen.platform || 'PC';
+      const saatBilgisi = secilen.saat ? ` · ${secilen.saat} saat` : '';
+
+      kutu.innerHTML = `
+        <div class="oneri-ic">
+          <div class="oneri-metin">
+            <span class="oneri-etiket">SIRADAKİ ÖNERİ (${secilen.durum})</span>
+            <h3>${secilen.baslik}</h3>
+            <p>${secilen.kategori} · ${platformMetni}${saatBilgisi}</p>
+          </div>
+          <div class="oneri-eylemler">
+            <button type="button" class="ikincil-buton" onclick="neOynasamGoster()">Tekrar Seç</button>
+            <button type="button" class="duzenle-butonu" onclick="detayModaliAc(${secilen.id})">Detay</button>
+            <button type="button" class="modal-kapat" onclick="oneriKutusunuKapat()">X</button>
+          </div>
+        </div>
+      `;
+      kutu.classList.remove('gizli');
+    }
+
+    function oneriKutusunuKapat() {
+      document.getElementById('oneriKutusu').classList.add('gizli');
     }
 
     function favoriIsaretle(oyunId) {
@@ -199,6 +312,12 @@
       ornekOyunlariYukle();
       oyunlariFiltrele();
     }
+
+    document.addEventListener('keydown', olay => {
+      if (olay.key === 'Escape') {
+        detayModaliKapat();
+      }
+    });
 
     document.addEventListener('DOMContentLoaded', () => oyunlariEkranaBas());
   </script>
